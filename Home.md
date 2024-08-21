@@ -18,7 +18,7 @@ public class GCTest {
         }
     }
 }
-
+```
 ### 3.使用不同GC方法并通过GC日志比较不同GC的差异
 
 
