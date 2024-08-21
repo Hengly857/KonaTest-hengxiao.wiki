@@ -1,4 +1,4 @@
-# KonaJDK开源测试
+# KonaJDK开源课题实战
 ## 任务一
 ### 1.在linux系统部署jdk
 ![image](https://github.com/user-attachments/assets/8f24c953-fd79-4e0f-9994-5692ee778fdd)
