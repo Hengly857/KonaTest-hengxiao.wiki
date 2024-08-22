@@ -30,7 +30,8 @@ public class GCTest {
 * cat gc_parallel.log
 * cat gc_g1.log
 ![image](https://github.com/user-attachments/assets/cde5d800-19d2-4d65-b821-3b5256a1f1b2)
-** GC开始信息：
+<br>
+ ** GC开始信息：
 [29.776s][info][gc,start    ] GC(54) Pause Young (Concurrent Start) (G1 Humongous Allocation)
 时间戳: 29.776s 表示GC事件开始时的时间。
 GC编号: GC(54) 表示这是第54次GC事件。
@@ -68,12 +69,13 @@ Metaspace: 表示元空间的使用情况，未发生变化。
 NonClass: 非类的元空间使用情况。
 Class: 类的元空间使用情况。
 ** GC总结信息
-[29.777s][info][gc          ] GC(54) Pause Young (Concurrent Start) (G1 Humongous Allocation) 11M->1M(32M) 0.688ms
-内存变化: 堆内存从11MB减少到1MB，当前堆大小为32MB。
-总耗时: 此次GC的总耗时为0.688毫秒。
-CPU使用信息
-[29.777s][info][gc,cpu      ] GC(54) User=0.00s Sys=0.00s Real=0.00s
-CPU时间: 用户态和系统态的CPU时间均为0.00秒，表明此次GC几乎没有CPU开销。
+ [29.777s][info][gc          ] GC(54) Pause Young (Concurrent Start) (G1 Humongous Allocation) 11M->1M(32M) 0.688ms
+. 内存变化: 堆内存从11MB减少到1MB，当前堆大小为32MB。
+ 总耗时: 此次GC的总耗时为0.688毫秒。
+ CPU使用信息
+ [29.777s][info][gc,cpu      ] GC(54) User=0.00s Sys=0.00s Real=0.00s
+ CPU时间: 用户态和系统态的CPU时间均为0.00秒，表明此次GC几乎没有CPU开销。
+
 * cat gc_z.log
 * cat gc_shenandoah.log
 
