@@ -30,7 +30,7 @@ public class GCTest {
 * cat gc_parallel.log
 * cat gc_g1.log
 ![image](https://github.com/user-attachments/assets/cde5d800-19d2-4d65-b821-3b5256a1f1b2)
-GC开始信息：
+** GC开始信息：
 [29.776s][info][gc,start    ] GC(54) Pause Young (Concurrent Start) (G1 Humongous Allocation)
 时间戳: 29.776s 表示GC事件开始时的时间。
 GC编号: GC(54) 表示这是第54次GC事件。
@@ -39,7 +39,7 @@ GC类型: Pause Young (Concurrent Start) 表示这是一次年轻代的GC，且�
 GC任务信息：
 [29.776s][info][gc,task     ] GC(54) Using 2 workers of 2 for evacuation
 工作线程: 使用了2个工作线程来进行对象的搬迁（evacuation）。
-GC阶段信息
+** GC阶段信息
 [29.777s][info][gc,phases   ] GC(54)   Pre Evacuate Collection Set: 0.1ms
 [29.777s][info][gc,phases   ] GC(54)   Merge Heap Roots: 0.0ms
 [29.777s][info][gc,phases   ] GC(54)   Evacuate Collection Set: 0.2ms
@@ -51,7 +51,7 @@ Merge Heap Roots: 合并堆根的时间为0.0毫秒。
 Evacuate Collection Set: 搬迁集合的时间为0.2毫秒。
 Post Evacuate Collection Set: 后搬迁集合的时间为0.2毫秒。
 Other: 其他操作的时间为0.1毫秒。
-堆状态信息
+** 堆状态信息
 [29.777s][info][gc,heap     ] GC(54) Eden regions: 1->0(18)
 [29.777s][info][gc,heap     ] GC(54) Survivor regions: 0->0(3)
 [29.777s][info][gc,heap     ] GC(54) Old regions: 1->1
@@ -62,12 +62,12 @@ Survivor regions: Survivor区保持不变，均为0。
 Old regions: 老年代区域保持不变，均为1。
 Archive regions: 存档区域保持不变，均为2。
 Humongous regions: 从10个大对象区域减少到0个，表明大对象已成功处理。
-Metaspace信息
+** Metaspace信息
 [29.777s][info][gc,metaspace] GC(54) Metaspace: 204K(384K)->204K(384K) NonClass: 197K(256K)->197K(256K) Class: 7K(128K)->7K(128K)
 Metaspace: 表示元空间的使用情况，未发生变化。
 NonClass: 非类的元空间使用情况。
 Class: 类的元空间使用情况。
-GC总结信息
+** GC总结信息
 [29.777s][info][gc          ] GC(54) Pause Young (Concurrent Start) (G1 Humongous Allocation) 11M->1M(32M) 0.688ms
 内存变化: 堆内存从11MB减少到1MB，当前堆大小为32MB。
 总耗时: 此次GC的总耗时为0.688毫秒。
