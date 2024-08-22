@@ -26,7 +26,7 @@ public class GCTest {
 * ZGC:java -XX:+UseZGC -XX:+PrintGC -XX:+PrintGCDetails -Xloggc:gc_z.log GCTest
 * Shenandoah GC:java -XX:+UseShenandoahGC -XX:+PrintGC -XX:+PrintGCDetails -Xloggc:gc_shenandoah.log GCTest
 ### 4.查看 GC 日志:运行完每个命令后，查看生成的 GC 日志文件，了解不同 GC 的各个阶段和暂停时间的差异(以G1GC、Shenandoah GC为例)
-**cat gc_g1.log**
+#### cat gc_g1.log
 ![image](https://github.com/user-attachments/assets/cde5d800-19d2-4d65-b821-3b5256a1f1b2)
 
 GC开始信息：[29.776s][info][gc,start ] GC(54) Pause Young (Concurrent Start) (G1 Humongous Allocation)
@@ -72,8 +72,8 @@ GC总结信息:[29.777s][info][gc ] GC(54) Pause Young (Concurrent Start) (G1 Hu
 - **总耗时**: 此次GC的总耗时为0.688毫秒。
 
 CPU使用信息:[29.777s][info][gc,cpu ] GC(54) User=0.00s Sys=0.00s Real=0.00s
-- **CPU时间**: 用户态和系统态的CPU时间均为0.00秒，表明此次GC几乎没有CPU开销。<br>
-**cat gc_shenandoah.log**
+-**CPU时间**: 用户态和系统态的CPU时间均为0.00秒，表明此次GC几乎没有CPU开销。<br>
+#### cat gc_shenandoah.log
 ![image](https://github.com/user-attachments/assets/c3e35ca5-2d79-4ea7-b4e0-51635ee961be)
 1. Concurrent Reset<br>
 [30.217s][info][gc,stats ] Concurrent Reset = 0.000 s (a = 166 us) (n = 2) (lvls, us = 154, 154, 154, 154, 178)
@@ -118,9 +118,9 @@ text
 - **时间**: 0.001秒。
 - **平均时间**: `a = 305 us`，每次标记根的平均耗时为305微秒。
 - **次数**: 2次。
-- **各级耗时**: 各级耗时为268微秒，最后一次为342微秒。
+- **各级耗时**: 各级耗时为268微秒，最后一次为342微秒。<br>
 
-### 6. Concurrent Marking
+6. Concurrent Marking<br>
 
 [30.217s][info][gc,stats ] Concurrent Marking = 0.002 s (a = 1236 us) (n = 2) (lvls, us = 996, 996, 996, 996, 1458)
 text
