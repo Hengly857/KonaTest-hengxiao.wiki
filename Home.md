@@ -20,16 +20,11 @@ public class GCTest {
 }
 ```
 ### 3.使用不同的 GC 参数运行测试用例
-* Serial GC
-* java -XX:+UseSerialGC -XX:+PrintGC -XX:+PrintGCDetails -Xloggc:gc_serial.log GCTest
-* Parallel Scavenge
-* java -XX:+UseParallelGC -XX:+PrintGC -XX:+PrintGCDetails -Xloggc:gc_parallel.log GCTest
-* G1GC
-* java -XX:+UseG1GC -XX:+PrintGC -XX:+PrintGCDetails -Xloggc:gc_g1.log GCTest
-* ZGC
-* java -XX:+UseZGC -XX:+PrintGC -XX:+PrintGCDetails -Xloggc:gc_z.log GCTest
-* Shenandoah GC
-* java -XX:+UseShenandoahGC -XX:+PrintGC -XX:+PrintGCDetails -Xloggc:gc_shenandoah.log GCTest
+* Serial GC:java -XX:+UseSerialGC -XX:+PrintGC -XX:+PrintGCDetails -Xloggc:gc_serial.log GCTest
+* Parallel Scavenge:java -XX:+UseParallelGC -XX:+PrintGC -XX:+PrintGCDetails -Xloggc:gc_parallel.log GCTest
+* G1GC:java -XX:+UseG1GC -XX:+PrintGC -XX:+PrintGCDetails -Xloggc:gc_g1.log GCTest
+* ZGC:java -XX:+UseZGC -XX:+PrintGC -XX:+PrintGCDetails -Xloggc:gc_z.log GCTest
+* Shenandoah GC:java -XX:+UseShenandoahGC -XX:+PrintGC -XX:+PrintGCDetails -Xloggc:gc_shenandoah.log GCTest
 ### 4.查看 GC 日志:运行完每个命令后，查看生成的 GC 日志文件，了解不同 GC 的各个阶段和暂停时间的差异
 * cat gc_serial.log
 * cat gc_parallel.log
@@ -38,12 +33,13 @@ public class GCTest {
 * cat gc_shenandoah.log
 
 ### 5. 分析 GC 日志
-在 GC 日志中，可以看到GC事件的时间戳:
+在 GC 日志中，可以看到：
+* GC事件的时间戳。
 * GC 类型：如 Minor GC 或 Full GC。
 * 内存使用情况：GC 前后的内存使用情况。
 * 暂停时间：GC 过程中应用程序的暂停时间。
 ### 6. 比较各个 GC 的特点
-* 通过分析生成的日志，比较各个 GC 的特点：
+通过分析生成的日志，比较各个 GC 的特点：
 * Serial GC：适合小型应用，简单易用，但在大堆内存下可能导致较长的停顿时间。
 * Parallel Scavenge：适合多核处理器，能有效利用 CPU 资源，适合吞吐量优先的场景。
 * G1GC：适合大内存应用，能够控制停顿时间，适合需要低延迟的应用。
