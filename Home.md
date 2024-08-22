@@ -72,8 +72,75 @@ GC总结信息:[29.777s][info][gc ] GC(54) Pause Young (Concurrent Start) (G1 Hu
 - **总耗时**: 此次GC的总耗时为0.688毫秒。
 
 CPU使用信息:[29.777s][info][gc,cpu ] GC(54) User=0.00s Sys=0.00s Real=0.00s
-- **CPU时间**: 用户态和系统态的CPU时间均为0.00秒，表明此次GC几乎没有CPU开销。
+- **CPU时间**: 用户态和系统态的CPU时间均为0.00秒，表明此次GC几乎没有CPU开销。<br>
 **cat gc_shenandoah.log**
+![image](https://github.com/user-attachments/assets/c3e35ca5-2d79-4ea7-b4e0-51635ee961be)
+1. Concurrent Reset<br>
+[30.217s][info][gc,stats ] Concurrent Reset = 0.000 s (a = 166 us) (n = 2) (lvls, us = 154, 154, 154, 154, 178)
+text
+- **Concurrent Reset**: 并发重置阶段，表示在并发标记过程中重置的一部分。
+- **时间**: 0.000秒，表示此阶段几乎没有耗时。
+- **平均时间**: `a = 166 us`，表示每次重置的平均耗时为166微秒。
+- **次数**: `n = 2`，表示此阶段发生了2次。
+- **各级耗时**: `lvls, us = 154, 154, 154, 154, 178`，表示不同级别的耗时，单位为微秒。<br>
+
+2. Pause Init Mark (G)<br>
+[30.217s][info][gc,stats ] Pause Init Mark (G) = 0.001 s (a = 296 us) (n = 2) (lvls, us = 164, 164, 164, 164, 426)
+text
+- **Pause Init Mark (G)**: 表示在GC过程中进行的初始标记阶段（G代表全局）。
+- **时间**: 0.001秒，表示此阶段耗时。
+- **平均时间**: `a = 296 us`，每次初始标记的平均耗时为296微秒。
+- **次数**: 2次。
+- **各级耗时**: 各级耗时分别为164微秒，最后一次为426微秒。<br>
+
+3. Pause Init Mark (N)<br>
+[30.217s][info][gc,stats ] Pause Init Mark (N) = 0.000 s (a = 109 us) (n = 2) (lvls, us = 104, 104, 104, 104, 114)
+text
+- **Pause Init Mark (N)**: 表示在GC过程中进行的初始标记阶段（N代表非全局）。
+- **时间**: 0.000秒，几乎没有耗时。
+- **平均时间**: `a = 109 us`，每次初始标记的平均耗时为109微秒。
+- **次数**: 2次。
+- **各级耗时**: 各级耗时为104微秒，最后一次为114微秒。<br>
+
+4. Update Region States<br>
+[30.217s][info][gc,stats ] Update Region States = 0.000 s (a = 67 us) (n = 2) (lvls, us = 58, 58, 58, 58, 76)
+text
+- **Update Region States**: 更新区域状态的时间。
+- **时间**: 0.000秒。
+- **平均时间**: `a = 67 us`，每次更新的平均耗时为67微秒。
+- **次数**: 2次。
+- **各级耗时**: 各级耗时为58微秒，最后一次为76微秒。<br>
+
+5. Concurrent Mark Roots<br>
+[30.217s][info][gc,stats ] Concurrent Mark Roots = 0.001 s (a = 305 us) (n = 2) (lvls, us = 268, 268, 268, 268, 342)
+text
+- **Concurrent Mark Roots**: 并发标记根对象的时间。
+- **时间**: 0.001秒。
+- **平均时间**: `a = 305 us`，每次标记根的平均耗时为305微秒。
+- **次数**: 2次。
+- **各级耗时**: 各级耗时为268微秒，最后一次为342微秒。
+
+### 6. Concurrent Marking
+
+[30.217s][info][gc,stats ] Concurrent Marking = 0.002 s (a = 1236 us) (n = 2) (lvls, us = 996, 996, 996, 996, 1458)
+text
+- **Concurrent Marking**: 并发标记阶段的时间。
+- **时间**: 0.002秒。
+- **平均时间**: `a = 1236 us`，每次标记的平均耗时为1236微秒。
+- **次数**: 2次。
+- **各级耗时**: 各级耗时为996微秒，最后一次为1458微秒。<br>
+
+7. Pause Final Mark (G) 和 Pause Final Mark (N)<br>
+
+[30.217s][info][gc,stats ] Pause Final Mark (G) = 0.000 s (a = 197 us) (n = 2) (lvls, us = 188, 188, 188, 188, 205)
+[30.217s][info][gc,stats ] Pause Final Mark (N) = 0.000 s (a = 160 us) (n = 2) (lvls, us = 145, 145, 145, 145, 173)
+text
+- **Pause Final Mark (G)**: 最终标记阶段（全局）。
+- **Pause Final Mark (N)**: 最终标记阶段（非全局）。
+- **时间**: 均为0.000秒，几乎没有耗时。
+- **平均时间**: 分别为197微秒和160微秒。
+- **次数**: 2次。
+- **各级耗时**: 各级耗时分别为188微秒和145微秒。<br>
 
 ### 5. 比较各个 GC 的特点
 通过分析生成的日志，比较各个 GC 的特点：
