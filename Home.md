@@ -52,7 +52,7 @@ GC任务信息：[29.776s][info][gc,task ] GC(54) Using 2 workers of 2 for evacu
   - **Post Evacuate Collection Set**: 后搬迁集合的时间为0.2毫秒。
   - **Other**: 其他操作的时间为0.1毫秒。
 
-堆状态信息：
+堆状态信息：<br>
 [29.777s][info][gc,heap ] GC(54) Eden regions: 1->0(18) <br>
 [29.777s][info][gc,heap ] GC(54) Survivor regions: 0->0(3) <br>
 [29.777s][info][gc,heap ] GC(54) Old regions: 1->1 <br>
@@ -64,8 +64,7 @@ GC任务信息：[29.776s][info][gc,task ] GC(54) Using 2 workers of 2 for evacu
 - **Archive regions**: 存档区域保持不变，均为2。
 - **Humongous regions**: 从10个大对象区域减少到0个，表明大对象已成功处理。
 
-Metaspace信息
-[29.777s][info][gc,metaspace] GC(54) Metaspace: 204K(384K)->204K(384K) NonClass: 197K(256K)->197K(256K) Class: 7K(128K)->7K(128K)
+Metaspace信息:[29.777s][info][gc,metaspace] GC(54) Metaspace: 204K(384K)->204K(384K) NonClass: 197K(256K)->197K(256K) Class: 7K(128K)->7K(128K)
 - **Metaspace**: 表示元空间的使用情况，未发生变化。
 - **NonClass**: 非类的元空间使用情况。
 - **Class**: 类的元空间使用情况。
@@ -76,7 +75,6 @@ GC总结信息:[29.777s][info][gc ] GC(54) Pause Young (Concurrent Start) (G1 Hu
 
 CPU使用信息:[29.777s][info][gc,cpu ] GC(54) User=0.00s Sys=0.00s Real=0.00s
 - **CPU时间**: 用户态和系统态的CPU时间均为0.00秒，表明此次GC几乎没有CPU开销。
-<br>
 cat gc_z.log<br>
 cat gc_shenandoah.log
 
