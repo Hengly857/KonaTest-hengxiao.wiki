@@ -26,9 +26,9 @@ public class GCTest {
 * ZGC:java -XX:+UseZGC -XX:+PrintGC -XX:+PrintGCDetails -Xloggc:gc_z.log GCTest
 * Shenandoah GC:java -XX:+UseShenandoahGC -XX:+PrintGC -XX:+PrintGCDetails -Xloggc:gc_shenandoah.log GCTest
 ### 4.查看 GC 日志:运行完每个命令后，查看生成的 GC 日志文件，了解不同 GC 的各个阶段和暂停时间的差异
-* cat gc_serial.log
-* cat gc_parallel.log
-* cat gc_g1.log
+cat gc_serial.log<br>
+cat gc_parallel.log<br>
+cat gc_g1.log<br>
 ![image](https://github.com/user-attachments/assets/cde5d800-19d2-4d65-b821-3b5256a1f1b2)
 
 GC开始信息：[29.776s][info][gc,start ] GC(54) Pause Young (Concurrent Start) (G1 Humongous Allocation)
@@ -40,10 +40,10 @@ GC开始信息：[29.776s][info][gc,start ] GC(54) Pause Young (Concurrent Start
 GC任务信息：[29.776s][info][gc,task ] GC(54) Using 2 workers of 2 for evacuation
 - **工作线程**: 使用了2个工作线程来进行对象的搬迁（evacuation）。
 
-[29.777s][info][gc,phases ] GC(54) Pre Evacuate Collection Set: 0.1ms
-[29.777s][info][gc,phases ] GC(54) Merge Heap Roots: 0.0ms
-[29.777s][info][gc,phases ] GC(54) Evacuate Collection Set: 0.2ms
-[29.777s][info][gc,phases ] GC(54) Post Evacuate Collection Set: 0.2ms
+[29.777s][info][gc,phases ] GC(54) Pre Evacuate Collection Set: 0.1ms <br>
+[29.777s][info][gc,phases ] GC(54) Merge Heap Roots: 0.0ms <br>
+[29.777s][info][gc,phases ] GC(54) Evacuate Collection Set: 0.2ms<br>
+[29.777s][info][gc,phases ] GC(54) Post Evacuate Collection Set: 0.2ms<br>
 [29.777s][info][gc,phases ] GC(54) Other: 0.1ms
 - **各阶段耗时**:
   - **Pre Evacuate Collection Set**: 预搬迁集合的时间为0.1毫秒。
@@ -76,8 +76,9 @@ GC总结信息:[29.777s][info][gc ] GC(54) Pause Young (Concurrent Start) (G1 Hu
 
 CPU使用信息:[29.777s][info][gc,cpu ] GC(54) User=0.00s Sys=0.00s Real=0.00s
 - **CPU时间**: 用户态和系统态的CPU时间均为0.00秒，表明此次GC几乎没有CPU开销。
-* cat gc_z.log
-* cat gc_shenandoah.log
+<br>
+cat gc_z.log<br>
+cat gc_shenandoah.log
 
 ### 5. 比较各个 GC 的特点
 通过分析生成的日志，比较各个 GC 的特点：
