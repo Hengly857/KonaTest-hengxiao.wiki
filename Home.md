@@ -31,76 +31,69 @@ public class GCTest {
 * cat gc_g1.log
 ![image](https://github.com/user-attachments/assets/cde5d800-19d2-4d65-b821-3b5256a1f1b2)
 
-text
-## GC开始信息
+GC开始信息：[29.776s][info][gc,start ] GC(54) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+- **时间戳**: `29.776s` 表示GC事件开始时的时间。
+- **GC编号**: `GC(54)` 表示这是第54次GC事件。
+- **GC类型**: `Pause Young (Concurrent Start)` 表示这是一次年轻代的GC，且是并发开始。
+- **原因**: `(G1 Humongous Allocation)` 表示此次GC是由于G1垃圾回收器检测到大对象的分配。
 
-text
-[29.776s][info][gc,start    ] GC(54) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+GC任务信息：[29.776s][info][gc,task ] GC(54) Using 2 workers of 2 for evacuation
+- **工作线程**: 使用了2个工作线程来进行对象的搬迁（evacuation）。
 
-时间戳: 29.776s 表示GC事件开始时的时间。
-GC编号: GC(54) 表示这是第54次GC事件。
-GC类型: Pause Young (Concurrent Start) 表示这是一次年轻代的GC，且是并发开始。
-原因: (G1 Humongous Allocation) 表示此次GC是由于G1垃圾回收器检测到大对象的分配。
-GC任务信息
-text
-[29.776s][info][gc,task     ] GC(54) Using 2 workers of 2 for evacuation
+[29.777s][info][gc,phases ] GC(54) Pre Evacuate Collection Set: 0.1ms
+[29.777s][info][gc,phases ] GC(54) Merge Heap Roots: 0.0ms
+[29.777s][info][gc,phases ] GC(54) Evacuate Collection Set: 0.2ms
+[29.777s][info][gc,phases ] GC(54) Post Evacuate Collection Set: 0.2ms
+[29.777s][info][gc,phases ] GC(54) Other: 0.1ms
+- **各阶段耗时**:
+  - **Pre Evacuate Collection Set**: 预搬迁集合的时间为0.1毫秒。
+  - **Merge Heap Roots**: 合并堆根的时间为0.0毫秒。
+  - **Evacuate Collection Set**: 搬迁集合的时间为0.2毫秒。
+  - **Post Evacuate Collection Set**: 后搬迁集合的时间为0.2毫秒。
+  - **Other**: 其他操作的时间为0.1毫秒。
 
-工作线程: 使用了2个工作线程来进行对象的搬迁（evacuation）。
-GC阶段信息
-text
-[29.777s][info][gc,phases   ] GC(54)   Pre Evacuate Collection Set: 0.1ms
-[29.777s][info][gc,phases   ] GC(54)   Merge Heap Roots: 0.0ms
-[29.777s][info][gc,phases   ] GC(54)   Evacuate Collection Set: 0.2ms
-[29.777s][info][gc,phases   ] GC(54)   Post Evacuate Collection Set: 0.2ms
-[29.777s][info][gc,phases   ] GC(54)   Other: 0.1ms
+堆状态信息：
+[29.777s][info][gc,heap ] GC(54) Eden regions: 1->0(18)
+[29.777s][info][gc,heap ] GC(54) Survivor regions: 0->0(3)
+[29.777s][info][gc,heap ] GC(54) Old regions: 1->1
+[29.777s][info][gc,heap ] GC(54) Archive regions: 2->2
+[29.777s][info][gc,heap ] GC(54) Humongous regions: 10->0
+- **Eden regions**: 从1个Eden区减少到0个，表明所有对象都已搬迁。
+- **Survivor regions**: Survivor区保持不变，均为0。
+- **Old regions**: 老年代区域保持不变，均为1。
+- **Archive regions**: 存档区域保持不变，均为2。
+- **Humongous regions**: 从10个大对象区域减少到0个，表明大对象已成功处理。
 
-各阶段耗时:
-Pre Evacuate Collection Set: 预搬迁集合的时间为0.1毫秒。
-Merge Heap Roots: 合并堆根的时间为0.0毫秒。
-Evacuate Collection Set: 搬迁集合的时间为0.2毫秒。
-Post Evacuate Collection Set: 后搬迁集合的时间为0.2毫秒。
-Other: 其他操作的时间为0.1毫秒。
-堆状态信息
-text
-[29.777s][info][gc,heap     ] GC(54) Eden regions: 1->0(18)
-[29.777s][info][gc,heap     ] GC(54) Survivor regions: 0->0(3)
-[29.777s][info][gc,heap     ] GC(54) Old regions: 1->1
-[29.777s][info][gc,heap     ] GC(54) Archive regions: 2->2
-[29.777s][info][gc,heap     ] GC(54) Humongous regions: 10->0
+## Metaspace信息
 
-Eden regions: 从1个Eden区减少到0个，表明所有对象都已搬迁。
-Survivor regions: Survivor区保持不变，均为0。
-Old regions: 老年代区域保持不变，均为1。
-Archive regions: 存档区域保持不变，均为2。
-Humongous regions: 从10个大对象区域减少到0个，表明大对象已成功处理。
-Metaspace信息
-text
+
 [29.777s][info][gc,metaspace] GC(54) Metaspace: 204K(384K)->204K(384K) NonClass: 197K(256K)->197K(256K) Class: 7K(128K)->7K(128K)
-
-Metaspace: 表示元空间的使用情况，未发生变化。
-NonClass: 非类的元空间使用情况。
-Class: 类的元空间使用情况。
-GC总结信息
 text
-[29.777s][info][gc          ] GC(54) Pause Young (Concurrent Start) (G1 Humongous Allocation) 11M->1M(32M) 0.688ms
 
-内存变化: 堆内存从11MB减少到1MB，当前堆大小为32MB。
-总耗时: 此次GC的总耗时为0.688毫秒。
-CPU使用信息
+- **Metaspace**: 表示元空间的使用情况，未发生变化。
+- **NonClass**: 非类的元空间使用情况。
+- **Class**: 类的元空间使用情况。
+
+## GC总结信息
+
+
+[29.777s][info][gc ] GC(54) Pause Young (Concurrent Start) (G1 Humongous Allocation) 11M->1M(32M) 0.688ms
 text
-[29.777s][info][gc,cpu      ] GC(54) User=0.00s Sys=0.00s Real=0.00s
 
-CPU时间: 用户态和系统态的CPU时间均为0.00秒，表明此次GC几乎没有CPU开销。
+- **内存变化**: 堆内存从11MB减少到1MB，当前堆大小为32MB。
+- **总耗时**: 此次GC的总耗时为0.688毫秒。
+
+## CPU使用信息
+
+
+[29.777s][info][gc,cpu ] GC(54) User=0.00s Sys=0.00s Real=0.00s
+text
+
+- **CPU时间**: 用户态和系统态的CPU时间均为0.00秒，表明此次GC几乎没有CPU开销。
 * cat gc_z.log
 * cat gc_shenandoah.log
 
-### 5. 分析 GC 日志
-在 GC 日志中，可以看到：
-* GC事件的时间戳。
-* GC 类型：如 Minor GC 或 Full GC。
-* 内存使用情况：GC 前后的内存使用情况。
-* 暂停时间：GC 过程中应用程序的暂停时间。
-### 6. 比较各个 GC 的特点
+### 5. 比较各个 GC 的特点
 通过分析生成的日志，比较各个 GC 的特点：
 * Serial GC：适合小型应用，简单易用，但在大堆内存下可能导致较长的停顿时间。
 * Parallel Scavenge：适合多核处理器，能有效利用 CPU 资源，适合吞吐量优先的场景。
