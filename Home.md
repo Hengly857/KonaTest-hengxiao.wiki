@@ -53,42 +53,28 @@ GC任务信息：[29.776s][info][gc,task ] GC(54) Using 2 workers of 2 for evacu
   - **Other**: 其他操作的时间为0.1毫秒。
 
 堆状态信息：
-[29.777s][info][gc,heap ] GC(54) Eden regions: 1->0(18)
-[29.777s][info][gc,heap ] GC(54) Survivor regions: 0->0(3)
-[29.777s][info][gc,heap ] GC(54) Old regions: 1->1
-[29.777s][info][gc,heap ] GC(54) Archive regions: 2->2
-[29.777s][info][gc,heap ] GC(54) Humongous regions: 10->0
+[29.777s][info][gc,heap ] GC(54) Eden regions: 1->0(18) <br>
+[29.777s][info][gc,heap ] GC(54) Survivor regions: 0->0(3) <br>
+[29.777s][info][gc,heap ] GC(54) Old regions: 1->1 <br>
+[29.777s][info][gc,heap ] GC(54) Archive regions: 2->2 <br>
+[29.777s][info][gc,heap ] GC(54) Humongous regions: 10->0 <br>
 - **Eden regions**: 从1个Eden区减少到0个，表明所有对象都已搬迁。
 - **Survivor regions**: Survivor区保持不变，均为0。
 - **Old regions**: 老年代区域保持不变，均为1。
 - **Archive regions**: 存档区域保持不变，均为2。
 - **Humongous regions**: 从10个大对象区域减少到0个，表明大对象已成功处理。
 
-## Metaspace信息
-
-
+Metaspace信息
 [29.777s][info][gc,metaspace] GC(54) Metaspace: 204K(384K)->204K(384K) NonClass: 197K(256K)->197K(256K) Class: 7K(128K)->7K(128K)
-text
-
 - **Metaspace**: 表示元空间的使用情况，未发生变化。
 - **NonClass**: 非类的元空间使用情况。
 - **Class**: 类的元空间使用情况。
 
-## GC总结信息
-
-
-[29.777s][info][gc ] GC(54) Pause Young (Concurrent Start) (G1 Humongous Allocation) 11M->1M(32M) 0.688ms
-text
-
+GC总结信息:[29.777s][info][gc ] GC(54) Pause Young (Concurrent Start) (G1 Humongous Allocation) 11M->1M(32M) 0.688ms
 - **内存变化**: 堆内存从11MB减少到1MB，当前堆大小为32MB。
 - **总耗时**: 此次GC的总耗时为0.688毫秒。
 
-## CPU使用信息
-
-
-[29.777s][info][gc,cpu ] GC(54) User=0.00s Sys=0.00s Real=0.00s
-text
-
+CPU使用信息:[29.777s][info][gc,cpu ] GC(54) User=0.00s Sys=0.00s Real=0.00s
 - **CPU时间**: 用户态和系统态的CPU时间均为0.00秒，表明此次GC几乎没有CPU开销。
 * cat gc_z.log
 * cat gc_shenandoah.log
