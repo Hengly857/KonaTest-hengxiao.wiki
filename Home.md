@@ -72,7 +72,7 @@ GC总结信息:[29.777s][info][gc ] GC(54) Pause Young (Concurrent Start) (G1 Hu
 - **总耗时**: 此次GC的总耗时为0.688毫秒。
 
 CPU使用信息:[29.777s][info][gc,cpu ] GC(54) User=0.00s Sys=0.00s Real=0.00s
--**CPU时间**: 用户态和系统态的CPU时间均为0.00秒，表明此次GC几乎没有CPU开销。<br>
+- **CPU时间**: 用户态和系统态的CPU时间均为0.00秒，表明此次GC几乎没有CPU开销。<br>
 #### cat gc_shenandoah.log
 ![image](https://github.com/user-attachments/assets/c3e35ca5-2d79-4ea7-b4e0-51635ee961be)
 1. Concurrent Reset<br>
