@@ -109,7 +109,6 @@ CPU使用信息:[29.777s][info][gc,cpu ] GC(54) User=0.00s Sys=0.00s Real=0.00s
 
 5. Concurrent Mark Roots<br>
 [30.217s][info][gc,stats ] Concurrent Mark Roots = 0.001 s (a = 305 us) (n = 2) (lvls, us = 268, 268, 268, 268, 342)
-text
 - **Concurrent Mark Roots**: 并发标记根对象的时间。
 - **时间**: 0.001秒。
 - **平均时间**: `a = 305 us`，每次标记根的平均耗时为305微秒。
